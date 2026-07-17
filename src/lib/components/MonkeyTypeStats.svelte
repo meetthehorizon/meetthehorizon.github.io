@@ -23,7 +23,7 @@
     <CardDescription>Monkeytype averages</CardDescription>
   </CardHeader>
   <CardContent>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
       {#each results as result}
         <Card class="hover:scale-[1.02] transition-transform duration-200">
           <CardContent class="flex flex-col gap-3">
