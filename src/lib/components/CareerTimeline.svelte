@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Briefcase, GraduationCap } from "@lucide/svelte";
+  import { Briefcase, Cuboid, GraduationCap } from "@lucide/svelte";
   import {
     Card,
     CardHeader,
@@ -7,35 +7,34 @@
     CardDescription,
     CardContent,
   } from "$lib/components/ui/card";
-  import ScrollArea from "$lib/components/ui/scroll-area/scroll-area.svelte";
 
   const timeline = [
     {
-      period: "2024 – Present",
+      period: "2026 - Present",
       title: "Software Engineer",
-      org: "Tech Corp",
-      description: "Building internal tools and design systems with Svelte and TypeScript.",
-      icon: Briefcase,
+      org: "Rubrik",
+      description: "OCI, Clusters.",
+      icon: Cuboid,
     },
     {
-      period: "2022 – 2024",
+      period: "May - July 2025",
+      title: "SDE Intern",
+      org: "Rubrik",
+      description: "Azure, Cloud, Devops.",
+      icon: Cuboid,
+    },
+    {
+      period: "2022 - 2026",
       title: "B.Tech Computer Science",
-      org: "University of Delhi",
-      description: "Focused on algorithms, competitive programming, and systems.",
+      org: "IIT (BHU) Varanasi",
+      description: "Discovered CP, Linux, Coding.",
       icon: GraduationCap,
     },
     {
-      period: "2023",
-      title: "SDE Intern",
-      org: "StartupXYZ",
-      description: "Built backend services in Go and deployed on AWS.",
-      icon: Briefcase,
-    },
-    {
-      period: "2020 – 2022",
-      title: "High School",
-      org: "DPS Bangalore",
-      description: "Science stream with Computer Science. Discovered competitive programming.",
+      period: "2018 - 2022",
+      title: "Sr. Secondary School",
+      org: "KVS CRPF, Bijanur",
+      description: "PCM with CS. Love for maths start here.",
       icon: GraduationCap,
     },
   ];
@@ -43,17 +42,28 @@
 
 <Card class="text-center">
   <CardHeader>
-    <CardTitle class="text-xl font-semibold">Career & Education</CardTitle>
+    <div class="flex items-center justify-center gap-2">
+      <Briefcase size={20} class="text-muted-foreground" />
+      <CardTitle class="text-xl font-semibold">Career & Education</CardTitle>
+    </div>
     <CardDescription>Where I've been</CardDescription>
   </CardHeader>
   <CardContent>
-    <ScrollArea orientation="horizontal" class="rounded-md">
-      <div class="flex gap-4 pb-4 min-w-max">
-        {#each timeline as item}
-          <Card class="w-56 shrink-0 text-left">
+    <div class="relative text-left">
+      <div class="absolute left-[7px] top-1 bottom-1 w-px bg-border"></div>
+
+      {#each timeline as item, i}
+        <div class="relative flex gap-4 pb-6 last:pb-0">
+          <div
+            class="relative z-10 mt-1.5 size-[15px] rounded-full bg-primary ring-2 ring-background shrink-0"
+          ></div>
+
+          <Card
+            class="flex-1 hover:scale-[1.02] transition-transform duration-200"
+          >
             <CardContent class="flex flex-col gap-2">
               <div class="flex items-center gap-2 text-muted-foreground">
-                <item.icon size={16} />
+                <item.icon size={14} />
                 <span class="text-xs">{item.period}</span>
               </div>
               <div>
@@ -65,8 +75,8 @@
               </p>
             </CardContent>
           </Card>
-        {/each}
-      </div>
-    </ScrollArea>
+        </div>
+      {/each}
+    </div>
   </CardContent>
 </Card>

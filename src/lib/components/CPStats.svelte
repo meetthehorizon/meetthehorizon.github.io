@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChefHat, ChessKnight, ExternalLink } from "@lucide/svelte";
+  import { ChefHat, ChessKnight, ExternalLink, Trophy } from "@lucide/svelte";
   import { Badge } from "$lib/components/ui/badge";
   import {
     Card,
@@ -58,7 +58,10 @@
 
 <Card class="text-center">
   <CardHeader>
-    <CardTitle class="text-xl font-semibold">Competitive Programming</CardTitle>
+    <div class="flex items-center justify-center gap-2">
+      <Trophy size={20} class="text-muted-foreground" />
+      <CardTitle class="text-xl font-semibold">Competitive Programming</CardTitle>
+    </div>
     <CardDescription>Stats across platforms</CardDescription>
   </CardHeader>
   <CardContent>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { SiGithub } from "@icons-pack/svelte-simple-icons";
-  import { Briefcase } from "@lucide/svelte";
+  import { Briefcase, Mail } from "@lucide/svelte";
   import {
     Avatar,
     AvatarImage,
@@ -40,7 +40,7 @@
     </CardHeader>
 
     <CardContent>
-      <p class="max-w-md mx-auto">
+      <p class="max-w-md mx-auto border border-border rounded-lg p-3">
         I'm a multidisciplinary developer, which is really a fancy way of saying
         I have way too many hobbies and I'm mediocre at most of them. When I'm
         not "accidentally" breaking my NixOS install, I usually playing piano,
@@ -79,6 +79,18 @@
         <TooltipContent>LinkedIn</TooltipContent>
       </Tooltip>
 
+      <Tooltip>
+        <TooltipTrigger>
+          <Button
+            variant="ghost"
+            size="icon"
+            href="mailto:github.film418@passmail.net"
+          >
+            <Mail />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>Email</TooltipContent>
+      </Tooltip>
     </CardFooter>
   </Card>
 </TooltipProvider>

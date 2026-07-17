@@ -1,80 +1,130 @@
 <script lang="ts">
-  import { ExternalLink } from "@lucide/svelte";
-  import { Badge } from "$lib/components/ui/badge";
-  import { Button } from "$lib/components/ui/button";
+  import { ExternalLink, FolderGit2 } from "@lucide/svelte";
+  import {
+    SiCplusplus,
+    SiLinux,
+    SiNixos,
+    SiPython,
+    SiSvelte,
+    SiTailwindcss,
+    SiTypescript,
+    SiWikipedia,
+  } from "@icons-pack/svelte-simple-icons";
   import {
     Card,
     CardHeader,
     CardTitle,
     CardDescription,
     CardContent,
-    CardFooter,
   } from "$lib/components/ui/card";
+  import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+  } from "$lib/components/ui/tooltip";
 
   const projects = [
     {
       name: "nixdots",
-      description: "NixOS Dotfiles for Asus Zephyrus G14 (GA403)",
-      tech: ["Nix", "NixOS", "Linux"],
+      description: "NixOS Dotfiles",
+      tech: [
+        { icon: SiNixos, name: "Nix", url: "https://nixos.org" },
+        { icon: SiNixos, name: "NixOS", url: "https://nixos.org" },
+        { icon: SiLinux, name: "Linux", url: "https://kernel.org" },
+      ],
       url: "https://github.com/meetthehorizon/nixdots",
     },
     {
       name: "conart.github.io",
-      description:
-        "Personal developer portfolio — SvelteKit, shadcn-svelte, Tailwind CSS",
-      tech: ["Svelte", "TypeScript", "Tailwind"],
+      description: "Personal Portfolio",
+      tech: [
+        { icon: SiSvelte, name: "Svelte", url: "https://svelte.dev" },
+        {
+          icon: SiTypescript,
+          name: "TypeScript",
+          url: "https://www.typescriptlang.org",
+        },
+        {
+          icon: SiTailwindcss,
+          name: "Tailwind CSS",
+          url: "https://tailwindcss.com",
+        },
+      ],
       url: "https://github.com/meetthehorizon/conart.github.io",
     },
     {
       name: "lbrs-india",
-      description:
-        "POI Recommendation System for Indian Locations using Wikipedia Data",
-      tech: ["Python", "ML"],
+      description: "POI Recommendation",
+      tech: [
+        { icon: SiPython, name: "Python", url: "https://www.python.org" },
+        {
+          icon: SiWikipedia,
+          name: "Wikidata",
+          url: "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+        },
+      ],
       url: "https://github.com/meetthehorizon/lbrs-india",
     },
     {
       name: "comp-prog",
-      description: "Competitive Programming Setup and Templates",
-      tech: ["C++", "Python"],
+      description: "CP Setup",
+      tech: [
+        { icon: SiCplusplus, name: "C++", url: "https://isocpp.org" },
+        { icon: SiPython, name: "Python", url: "https://www.python.org" },
+      ],
       url: "https://github.com/meetthehorizon/comp-prog",
     },
   ];
 </script>
 
-<Card class="text-center">
-  <CardHeader>
-    <CardTitle class="text-xl font-semibold">Projects</CardTitle>
-    <CardDescription>Things I've built</CardDescription>
-  </CardHeader>
-  <CardContent>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {#each projects as project}
-        <Card class="hover:scale-[1.02] transition-transform duration-200">
-          <CardHeader>
-            <CardTitle>{project.name}</CardTitle>
-            <CardDescription>{project.description}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div class="flex flex-wrap gap-1">
-              {#each project.tech as tech}
-                <Badge variant="secondary">{tech}</Badge>
-              {/each}
-            </div>
-          </CardContent>
-          <CardFooter>
-            <Button
-              variant="outline"
-              size="sm"
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ExternalLink />
-              View
-            </Button>
-          </CardFooter>
-        </Card>
-      {/each}
-    </div>
-  </CardContent>
-</Card>
+<TooltipProvider delayDuration={200}>
+  <Card class="text-center">
+    <CardHeader>
+      <div class="flex items-center justify-center gap-2">
+        <FolderGit2 size={20} class="text-muted-foreground" />
+        <CardTitle class="text-xl font-semibold">Projects</CardTitle>
+      </div>
+      <CardDescription>Things I've built</CardDescription>
+    </CardHeader>
+    <CardContent>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {#each projects as project}
+          <Card class="hover:scale-[1.02] transition-transform duration-200">
+            <CardHeader>
+              <CardTitle>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 hover:underline"
+                  >{project.name} <ExternalLink size={14} /></a
+                >
+              </CardTitle>
+              <CardDescription>{project.description}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div class="flex flex-wrap gap-2">
+                {#each project.tech as tech}
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <a
+                        href={tech.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <tech.icon size={18} />
+                      </a>
+                    </TooltipTrigger>
+                    <TooltipContent>{tech.name}</TooltipContent>
+                  </Tooltip>
+                {/each}
+              </div>
+            </CardContent>
+          </Card>
+        {/each}
+      </div>
+    </CardContent>
+  </Card>
+</TooltipProvider>
