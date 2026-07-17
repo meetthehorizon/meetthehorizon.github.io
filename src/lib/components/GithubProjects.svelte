@@ -36,7 +36,7 @@
       url: "https://github.com/meetthehorizon/nixdots",
     },
     {
-      name: "conart.github.io",
+      name: "meetthehorizon.github.io",
       description: "Personal Portfolio",
       tech: [
         { icon: SiSvelte, name: "Svelte", url: "https://svelte.dev" },
