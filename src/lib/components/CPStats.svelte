@@ -56,9 +56,9 @@
   ];
 </script>
 
-<Card>
+<Card class="text-center">
   <CardHeader>
-    <CardTitle>Competitive Programming</CardTitle>
+    <CardTitle class="text-xl font-semibold">Competitive Programming</CardTitle>
     <CardDescription>Stats across platforms</CardDescription>
   </CardHeader>
   <CardContent>
