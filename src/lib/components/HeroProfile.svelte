@@ -1,6 +1,6 @@
 <script lang="ts">
   import { SiGithub } from "@icons-pack/svelte-simple-icons";
-  import { Briefcase, Code2 } from "@lucide/svelte";
+  import { Briefcase } from "@lucide/svelte";
   import {
     Avatar,
     AvatarImage,
@@ -48,7 +48,7 @@
       </p>
     </CardContent>
 
-    <CardFooter class="justify-center gap-2">
+    <CardFooter class="justify-center gap-1">
       <Tooltip>
         <TooltipTrigger>
           <Button
@@ -79,20 +79,6 @@
         <TooltipContent>LinkedIn</TooltipContent>
       </Tooltip>
 
-      <Tooltip>
-        <TooltipTrigger>
-          <Button
-            variant="ghost"
-            size="icon"
-            href="https://codeforces.com/profile/conart"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Code2 />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>Codeforces</TooltipContent>
-      </Tooltip>
     </CardFooter>
   </Card>
 </TooltipProvider>
