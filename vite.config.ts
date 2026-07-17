@@ -6,7 +6,6 @@ import { defineConfig } from 'vite';
 const base = '/conart.github.io';
 
 export default defineConfig({
-	base,
 	plugins: [
 		tailwindcss(),
 		sveltekit({

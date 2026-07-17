@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from "$app/paths";
   import { SiGithub } from "@icons-pack/svelte-simple-icons";
   import { Briefcase, Mail } from "@lucide/svelte";
   import {
@@ -29,7 +30,7 @@
   >
     <CardHeader>
       <Avatar size="lg" class="mx-auto mb-4 !size-28">
-        <AvatarImage src="/me.jpg" alt="Kshitij Sharma" />
+        <AvatarImage src="{base}/me.jpg" alt="Kshitij Sharma" />
         <AvatarFallback>KS</AvatarFallback>
       </Avatar>
 
